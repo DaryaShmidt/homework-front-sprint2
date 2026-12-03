@@ -8,10 +8,10 @@ export const homeWorkReducer = (state: UserType[], action: ActionType): UserType
     switch (action.type) {
         case 'sort': { // by name
             if(action.payload === 'up'){
-                const newState= state.sort((a, b) => a.name.localeCompare(b.name))
+                const newState= [...state].sort((a, b) => a.name.localeCompare(b.name))
                 return newState
             }else {
-                const newState= state.sort((a, b) => b.name.localeCompare(a.name))
+                const newState= [...state].sort((a, b) => b.name.localeCompare(a.name))
                 return newState
             }
         }
